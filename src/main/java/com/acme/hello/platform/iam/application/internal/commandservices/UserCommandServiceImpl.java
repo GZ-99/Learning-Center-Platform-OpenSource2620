@@ -60,7 +60,7 @@ public class UserCommandServiceImpl implements UserCommandService {
             return Result.failure(ApplicationError.conflict("User", "Username already exists"));
         }
         var requestedRoles = command.roles() == null || command.roles().isEmpty()
-                ? java.util.List.of(com.acme.center.platform.iam.domain.model.entities.Role.getDefaultRole())
+                ? java.util.List.of(com.acme.hello.platform.iam.domain.model.entities.Role.getDefaultRole())
                 : command.roles();
         var roles = requestedRoles.stream()
                 .map(role -> roleRepository.findByName(role.getName()))
