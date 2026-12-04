@@ -15,7 +15,7 @@ public final class UserPersistenceAssembler {
     public static User toDomainFromPersistence(UserPersistenceEntity entity) {
         if (entity == null) return null;
         var roles = entity.getRoles() == null
-                ? new HashSet<com.acme.center.platform.iam.domain.model.entities.Role>()
+                ? new HashSet<com.acme.hello.platform.iam.domain.model.entities.Role>()
                 : entity.getRoles().stream()
                 .map(RolePersistenceAssembler::toDomainFromPersistence)
                 .collect(java.util.stream.Collectors.toSet());
