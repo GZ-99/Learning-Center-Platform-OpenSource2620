@@ -13,7 +13,6 @@ import java.util.Locale;
  */
 @Configuration
 public class LocaleConfiguration {
-
     @Bean
     public LocaleResolver localeResolver() {
         var resolver = new AcceptHeaderLocaleResolver();

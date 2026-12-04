@@ -22,7 +22,6 @@ import java.util.Collection;
 @NullMarked
 public abstract class AbstractDomainAggregateRoot<T extends AbstractDomainAggregateRoot<T>>
         extends AbstractAggregateRoot<T> {
-
     /**
      * Registers a domain event to be published after this aggregate is saved.
      *

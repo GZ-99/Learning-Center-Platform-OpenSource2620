@@ -17,7 +17,6 @@ import org.springframework.scheduling.annotation.EnableAsync;
 @EnableAsync
 @NullMarked
 public class VirtualThreadsConfiguration {
-
     /**
      * Creates a {@link TaskExecutor} bean backed by Project Loom virtual threads.
      *

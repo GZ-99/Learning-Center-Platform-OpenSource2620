@@ -13,7 +13,6 @@ import org.springframework.stereotype.Component;
 @Component
 @NullMarked
 public class DomainEventPublisher {
-
     private final ApplicationEventPublisher applicationEventPublisher;
 
     /**
