@@ -4,11 +4,14 @@ import com.acme.hello.platform.learning.domain.model.valueobjects.AcmeStudentRec
 import jakarta.persistence.AttributeConverter;
 import jakarta.persistence.Converter;
 
-@Converter
+/**
+ * Converts ACME student record IDs between the domain model and persistence column values.
+ */
+@Converter(autoApply = false)
 public class AcmeStudentRecordIdPersistenceConverter implements AttributeConverter<AcmeStudentRecordId, String> {
     @Override
     public String convertToDatabaseColumn(AcmeStudentRecordId attribute) {
-        return attribute == null ? null : attribute.StudentRecordId();
+        return attribute == null ? null : attribute.studentRecordId();
     }
 
     @Override

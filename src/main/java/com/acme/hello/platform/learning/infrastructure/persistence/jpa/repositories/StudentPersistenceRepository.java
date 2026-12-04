@@ -4,12 +4,18 @@ import com.acme.hello.platform.learning.domain.model.valueobjects.AcmeStudentRec
 import com.acme.hello.platform.learning.domain.model.valueobjects.ProfileId;
 import com.acme.hello.platform.learning.infrastructure.persistence.jpa.entities.StudentPersistenceEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
 
+/**
+ * Spring Data repository for student persistence entities.
+ */
+@Repository
 public interface StudentPersistenceRepository extends JpaRepository<StudentPersistenceEntity, Long> {
-    Optional<StudentPersistenceEntity> findByAcmeStudentRecordId(AcmeStudentRecordId id);
-    Optional<StudentPersistenceEntity> findByProfileId(ProfileId id);
-    Boolean existsByAcmeStudentRecordId(AcmeStudentRecordId id);
-    Boolean existsByProfileId(ProfileId id);
+    Optional<StudentPersistenceEntity> findByAcmeStudentRecordId(AcmeStudentRecordId studentRecordId);
+
+    Optional<StudentPersistenceEntity> findByProfileId(ProfileId profileId);
+
+    boolean existsByAcmeStudentRecordId(AcmeStudentRecordId studentRecordId);
 }

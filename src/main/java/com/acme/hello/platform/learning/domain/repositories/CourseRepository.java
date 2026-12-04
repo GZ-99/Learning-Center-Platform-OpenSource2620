@@ -1,8 +1,27 @@
 package com.acme.hello.platform.learning.domain.repositories;
 
-import com.acme.hello.platform.learning.domain.model.aggregate.Course;
+import com.acme.hello.platform.learning.domain.model.aggregates.Course;
 
-public interface CourseRepository extends ICrudRepository<Course, Long> {
-    //Logica especifica de la entidad Course, si es necesario, se puede agregar aquí. Por ejemplo, métodos de búsqueda específicos para Course.
+import java.util.List;
+import java.util.Optional;
 
+/**
+ * Learning course repository port.
+ */
+public interface CourseRepository {
+    Optional<Course> findById(Long id);
+
+    List<Course> findAll();
+
+    Optional<Course> findByTitle(String title);
+
+    Course save(Course course);
+
+    boolean existsById(Long id);
+
+    boolean existsByTitle(String title);
+
+    boolean existsByTitleAndIdIsNot(String title, Long id);
+
+    void deleteById(Long id);
 }
