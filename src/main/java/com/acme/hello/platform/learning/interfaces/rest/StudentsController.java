@@ -71,7 +71,7 @@ public class StudentsController {
         var createStudentCommand = CreateStudentCommandFromResourceAssembler.toCommandFromResource(resource);
         var result = studentCommandService.handle(createStudentCommand)
                 .flatMap(studentRecordId -> studentQueryService.handle(new GetStudentByAcmeStudentRecordIdQuery(studentRecordId))
-                        .<Result<com.acme.center.platform.learning.domain.model.aggregates.Student, ApplicationError>>
+                        .<Result<com.acme.hello.platform.learning.domain.model.aggregates.Student, ApplicationError>>
                                 map(Result::success)
                         .orElseGet(() -> Result.failure(
                                 ApplicationError.notFound("Student", studentRecordId.studentRecordId())

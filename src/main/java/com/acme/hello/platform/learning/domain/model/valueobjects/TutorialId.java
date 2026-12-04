@@ -1,6 +1,5 @@
 package com.acme.hello.platform.learning.domain.model.valueobjects;
 
-
 /**
  * Value object representing the unique identifier of a tutorial.
  *

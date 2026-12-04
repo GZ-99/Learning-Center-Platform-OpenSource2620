@@ -54,7 +54,7 @@ public class ProfileCreatedEventHandler {
         var command = new CreateStudentByProfileIdCommand(event.profileId());
         var result = studentCommandService.handle(command);
 
-        if (result instanceof com.acme.center.platform.shared.application.result.Result.Failure(var error)) {
+        if (result instanceof com.acme.hello.platform.shared.application.result.Result.Failure(var error)) {
             log.warn("Failed to create student for profile {}: {}", event.profileId(), error.message());
         }
     }

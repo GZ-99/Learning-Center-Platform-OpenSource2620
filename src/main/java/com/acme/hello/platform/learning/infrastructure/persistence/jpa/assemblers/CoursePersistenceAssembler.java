@@ -19,7 +19,7 @@ public final class CoursePersistenceAssembler {
     public static Course toDomainFromPersistence(CoursePersistenceEntity entity) {
         if (entity == null) return null;
 
-        var learningPath = new com.acme.center.platform.learning.domain.model.valueobjects.LearningPath();
+        var learningPath = new com.acme.hello.platform.learning.domain.model.valueobjects.LearningPath();
         var course = Course.reconstitute(entity.getId(), entity.getTitle(), entity.getDescription(), learningPath);
 
         if (entity.getLearningPathItems() != null) {

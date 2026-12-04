@@ -49,7 +49,7 @@ public class TutorialCompletedEventHandler {
             var updateStudentMetricsOnTutorialCompletedCommand = new UpdateStudentMetricsOnTutorialCompletedCommand(studentEnrollment.getAcmeStudentRecordId());
             var result = studentCommandService.handle(updateStudentMetricsOnTutorialCompletedCommand);
 
-            if (result instanceof com.acme.center.platform.shared.application.result.Result.Failure(var error)) {
+            if (result instanceof com.acme.hello.platform.shared.application.result.Result.Failure(var error)) {
                 log.warn("Failed to update student metrics for enrollment {}: {}",
                         studentEnrollment.getId(), error.message());
             }

@@ -74,7 +74,7 @@ public class CoursesController {
         var createCourseCommand = CreateCourseCommandFromResourceAssembler.toCommandFromResource(resource);
         var result = courseCommandService.handle(createCourseCommand)
                 .flatMap(courseId -> courseQueryService.handle(new GetCourseByIdQuery(courseId))
-                        .<Result<com.acme.center.platform.learning.domain.model.aggregates.Course, ApplicationError>>
+                        .<Result<com.acme.hello.platform.learning.domain.model.aggregates.Course, ApplicationError>>
                                 map(Result::success)
                         .orElseGet(() -> Result.failure(ApplicationError.notFound("Course", courseId.toString()))));
 

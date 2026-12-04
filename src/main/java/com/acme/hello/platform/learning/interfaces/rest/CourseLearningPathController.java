@@ -85,7 +85,7 @@ public class CourseLearningPathController {
         var result = courseCommandService.handle(command)
                 .flatMap(savedCourseId -> courseQueryService.handle(new GetLearningPathItemByCourseIdAndTutorialIdQuery(
                                 savedCourseId, new TutorialId(tutorialId)))
-                        .<Result<com.acme.center.platform.learning.domain.model.entities.LearningPathItem, ApplicationError>>
+                        .<Result<com.acme.hello.platform.learning.domain.model.entities.LearningPathItem, ApplicationError>>
                                 map(Result::success)
                         .orElseGet(() -> Result.failure(
                                 ApplicationError.notFound("LearningPathItem", tutorialId.toString())

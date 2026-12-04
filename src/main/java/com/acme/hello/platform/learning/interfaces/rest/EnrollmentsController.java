@@ -76,7 +76,7 @@ public class EnrollmentsController {
         var result = enrollmentCommandService.handle(requestEnrollmentCommand)
                 .flatMap(enrollmentId -> enrollmentQueryService.handle(new GetEnrollmentByAcmeStudentRecordIdAndCourseIdQuery(
                                 requestEnrollmentCommand.studentRecordId(), requestEnrollmentCommand.courseId()))
-                        .<Result<com.acme.center.platform.learning.domain.model.aggregates.Enrollment, ApplicationError>>
+                        .<Result<com.acme.hello.platform.learning.domain.model.aggregates.Enrollment, ApplicationError>>
                                 map(Result::success)
                         .orElseGet(() -> Result.failure(
                                 ApplicationError.notFound("Enrollment", enrollmentId.toString())
